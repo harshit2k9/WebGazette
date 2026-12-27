@@ -10,7 +10,7 @@ function json(data, status = 200, extraHeaders = {}) {
 }
 
 function normalizeQuery(value) {
-  return typeof value === "string" ? value.trim().replace(/\\s+/g, " ") : "";
+  return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
 }
 
 export default {
