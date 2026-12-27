@@ -2,13 +2,12 @@
   "name": "web-gazette",
   "version": "1.0.0",
   "private": true,
+  "description": "A thoughtfully designed news reader powered by a secure server-side NewsAPI integration.",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "test": "node --check index.js"
+    "test": "node --check index.js && node --check public/app.js"
   },
-  "dependencies": {
-    "axios": "^1.3.2",
-    "express": "^4.18.2"
-  }
+  "engines": { "node": ">=18" },
+  "dependencies": { "axios": "^1.3.2", "express": "^4.18.2" }
 }

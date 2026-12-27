@@ -1,148 +1,58 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Web Gazette - Daily News App</title>
-  <link rel="icon" type="image/x-icon" href="/newszzz.ico">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="A calmer way to stay informed. Explore the latest stories, discover perspectives and follow the news that matters.">
+  <title>WebGazette — The world, in perspective</title>
+  <link rel="icon" href="/newszzz.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
-
 <body>
-  <nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="/?q=All&pageno=1">Web Gazette</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="/?q=All&pageno=1">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/?q=Weather&pageno=1">Weather</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/?q=Cricket&pageno=1">Cricket</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/?q=Sports&pageno=1">Sports</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/?q=India&pageno=1">India</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/?q=England&pageno=1">England</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/?q=USA&pageno=1">USA</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/?q=Indian+Weather&pageno=1">Indian Weather</a>
-          </li>
-
-
-        </ul>
-        <form class="d-flex" role="search">
-          <input class="form-control me-2" name="q" type="search" placeholder="Search" aria-label="Search">
-          <input class="form-control me-2" name="pageno" type="hidden" value="1" placeholder="Search" aria-label="Search">
-          <button class="btn btn-outline-success" type="submit">Search</button>
-        </form>
+  <div class="page-progress" id="page-progress"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="WebGazette home"><span class="wordmark-icon">W<span>G</span></span><span>webgazette<span class="wordmark-period">.</span></span></a>
+      <div class="header-meta"><span class="edition-dot"></span><span>THE DAILY EDITION</span><span class="meta-divider"></span><time id="today-date"></time></div>
+      <div class="header-actions">
+        <button class="icon-button" id="saved-toggle" type="button" aria-label="Show saved stories" title="Saved stories"><span aria-hidden="true">♡</span><span class="saved-count" id="saved-count">0</span></button>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme"><span id="theme-icon" aria-hidden="true">◐</span></button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <div class="container  mx-auto">
-    <h1 class="text-center my-2"><span id="queryText"></span> (<span id="queryResults"></span> Results) </h1>
-    <div id="content" class="row">
-      <div class="d-flex justify-content-center">
-        <img width="23" src="https://samherbert.net/svg-loaders/svg-loaders/oval.svg" style="filter: invert(1)">
+  <main class="page-wrap">
+    <section class="masthead">
+      <div class="masthead-copy"><p class="kicker"><span></span> A CLEARER VIEW OF WHAT'S HAPPENING</p><h1>The world, <em>in perspective.</em></h1><p class="masthead-description">Thoughtful headlines. Fresh perspectives. The stories shaping today.</p></div>
+      <form class="search-form" id="search-form" role="search"><label class="sr-only" for="search-input">Search the news</label><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input" name="q" type="search" maxlength="100" placeholder="Search stories, topics or places…" autocomplete="off"><button type="submit">Search <span aria-hidden="true">↗</span></button></form>
+    </section>
+
+    <nav class="category-nav" aria-label="News categories">
+      <div class="category-scroll" id="category-nav">
+        <button class="category-link active" type="button" data-query="India">Top stories</button>
+        <button class="category-link" type="button" data-query="world news">World</button>
+        <button class="category-link" type="button" data-query="India">India</button>
+        <button class="category-link" type="button" data-query="technology">Technology</button>
+        <button class="category-link" type="button" data-query="business">Business</button>
+        <button class="category-link" type="button" data-query="science">Science</button>
+        <button class="category-link" type="button" data-query="sports">Sports</button>
+        <button class="category-link" type="button" data-query="entertainment">Culture</button>
       </div>
-    </div>
+      <span class="nav-note">INDEPENDENT CURIOSITY. INFORMED PERSPECTIVES.</span>
+    </nav>
 
-    <div class="prevNext my-4 d-flex justify-content-center">
-      <nav aria-label="Page navigation example">
-        <ul class="pagination">
-          <li class="page-item"><a id="pre" class="page-link" href="#">Previous</a></li>
+    <section class="feed-heading"><div><p class="section-eyebrow" id="feed-eyebrow">YOUR DAILY BRIEFING</p><h2 id="feed-title">Top stories <span class="heading-period">.</span></h2></div><div class="feed-tools"><span id="result-count" class="result-count">Finding the latest stories</span><button class="refresh-button" id="refresh-button" type="button" aria-label="Refresh stories" title="Refresh stories">↻</button></div></section>
 
-          <li class="page-item"><a id="next" class="page-link" href="#">Next</a></li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous">
-  </script>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const query = params.get('q') || 'All';
-    const page = Math.max(1, Number.parseInt(params.get('pageno') || '1', 10) || 1);
-    const content = document.getElementById('content');
-    const queryText = document.getElementById('queryText');
-    const queryResults = document.getElementById('queryResults');
-    const previous = document.getElementById('pre');
-    const next = document.getElementById('next');
-
-    async function fetchNews(searchTerm, pageNo) {
-      content.textContent = 'Loading news…';
-      try {
-        const response = await fetch('/api?' + new URLSearchParams({ q: searchTerm, page: String(pageNo) }));
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Unable to load news.');
-        queryText.textContent = searchTerm;
-        queryResults.textContent = String(data.totalResults || 0);
-        content.replaceChildren();
-
-        for (const article of (Array.isArray(data.articles) ? data.articles : [])) {
-          const card = document.createElement('article');
-          card.className = 'card m-2';
-          card.style.width = '18rem';
-          if (article.urlToImage) {
-            const image = document.createElement('img');
-            image.className = 'card-img-top';
-            image.src = article.urlToImage;
-            image.alt = '';
-            image.loading = 'lazy';
-            card.appendChild(image);
-          }
-          const body = document.createElement('div');
-          body.className = 'card-body';
-          const title = document.createElement('h2');
-          title.className = 'card-title h5';
-          title.textContent = article.title || 'Untitled article';
-          const date = document.createElement('p');
-          date.textContent = article.publishedAt ? new Date(article.publishedAt).toLocaleDateString() : '';
-          const description = document.createElement('p');
-          description.className = 'card-text';
-          description.textContent = article.description || '';
-          const link = document.createElement('a');
-          link.className = 'btn btn-primary';
-          link.textContent = 'Read More';
-          try {
-            const articleUrl = new URL(article.url);
-            if (articleUrl.protocol === 'https:' || articleUrl.protocol === 'http:') {
-              link.href = articleUrl.href;
-              link.target = '_blank';
-              link.rel = 'noopener noreferrer';
-            }
-          } catch (_) { /* omit malformed article URLs */ }
-          body.append(title, date, description);
-          if (link.href) body.appendChild(link);
-          card.appendChild(body);
-          content.appendChild(card);
-        }
-        if (!data.articles?.length) content.textContent = 'No articles found.';
-        previous.href = '/?' + new URLSearchParams({ q: searchTerm, pageno: String(Math.max(1, pageNo - 1)) });
-        next.href = '/?' + new URLSearchParams({ q: searchTerm, pageno: String(pageNo + 1) });
-      } catch (error) {
-        content.textContent = error.message || 'Unable to load news. Please try again.';
-      }
-    }
-    fetchNews(query, page);
-  </script>
+    <section id="status-panel" class="status-panel" aria-live="polite"><div class="loader"></div><p>Gathering the latest headlines…</p></section>
+    <section id="news-grid" class="news-grid" aria-label="News articles"></section>
+    <div class="load-more-wrap"><button class="load-more-button" id="load-more" type="button" hidden>Load more stories <span>↓</span></button></div>
+    <footer class="site-footer"><a class="footer-brand" href="/">webgazette<span>.</span></a><p>Stay curious. Stay informed.</p><span class="footer-credit">NEWS, WITH ROOM TO THINK.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
 </body>
-
 </html>
