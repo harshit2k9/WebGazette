@@ -1,5 +1,3 @@
-import { } from "cloudflare:workers";
-
 const CACHE_TTL_SECONDS = 180;
 const MAX_QUERY_LENGTH = 100;
 const MAX_PAGE = 100;
