@@ -10,14 +10,16 @@ permissions:
   contents: read
 
 jobs:
-  syntax:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Check JavaScript syntax
+      - name: Run tests
         run: npm test
+      - name: Validate Wrangler configuration
+        run: npx wrangler deploy --dry-run
