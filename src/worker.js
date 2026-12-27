@@ -22,7 +22,7 @@ export default {
       const query = normalizeQuery(url.searchParams.get("q"));
       const rawPage = url.searchParams.get("page") || "1";
       const page = Number(rawPage);
-      if (!query || query.length > MAX_QUERY_LENGTH || !/^[1-9]\\d*$/.test(rawPage) || !Number.isSafeInteger(page) || page > MAX_PAGE) {
+      if (!query || query.length > MAX_QUERY_LENGTH || !/^[1-9]\d*$/.test(rawPage) || !Number.isSafeInteger(page) || page > MAX_PAGE) {
         return json({ error: "Enter a search term and a page number between 1 and 100." }, 400);
       }
       if (!env.NEWS_API_KEY) return json({ error: "The news feed is not configured yet. Add NEWS_API_KEY as a Worker secret." }, 503);
